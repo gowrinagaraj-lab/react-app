@@ -1,5 +1,5 @@
 import React from 'react'
-import page from './page'
+
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
 const Pages = () => {

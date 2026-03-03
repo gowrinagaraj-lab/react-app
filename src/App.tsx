@@ -9,6 +9,7 @@ import { DashboardContext } from './Context'
 import Useref from './Useref'
 import Demo from './pages/Demo'
 import TodoApp from './Todoapp'
+import Pages from './pages/Pages'
 
 
 
@@ -24,6 +25,7 @@ const onSelectItem = (item: string) => {
  const [showAlert, setShowAlert] = useState(false)
 return (
  <>
+
  <TodoApp />
  <Demo></Demo>
 <Useref></Useref>
@@ -42,11 +44,11 @@ btn
 
 
 
-
  {
  <div> <List items={items} heading="Cities" selectedItem={onSelectItem}></List> </div> 
  }
  
+
  </>
   ) 
 }
