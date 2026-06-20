@@ -1,13 +1,10 @@
-
-
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
+import { BrowserRouter, createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import App from './App.tsx';
 import Notfound from './pages/Notfound.tsx';
 import Pages from './pages/Pages.tsx';
-
 import './index.css';
 import Page from './pages/Page.tsx';
 
@@ -34,7 +31,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
 
     <RouterProvider router={router} />
-    <App></App>
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
   </StrictMode>,
 )
 

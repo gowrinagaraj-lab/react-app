@@ -3,7 +3,7 @@ import React from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
 const Pages = () => {
-    const pages = [1,2,3,4,5]
+    const pages = [1,2,3,4,5,'dsfdsf']
   return (
     <>
     <div className="col-md-12 row">

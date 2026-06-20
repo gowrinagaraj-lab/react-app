@@ -1,22 +1,39 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Alert from './Alert'
 import Button from './Button'
-import List from './List'
-import Header from './Header'
-import Sidebar from './Sidebar'
-import Dashboard from './Dashboard'
 import { DashboardContext } from './Context'
-import Useref from './Useref'
-import Demo from './pages/Demo'
-import TodoApp from './Todoapp'
-import Pages from './pages/Pages'
+import Dashboard from './Dashboard'
+import List from './List'
+import About from './pages/About'
+
 
 
 
 function App() {
 
+  const  inputref= useRef(null) 
+
+const [data, setData] = useState<any[]>([]);
+
+useEffect(() => {
+  fetch('https://jsonplaceholder.typicode.com/todos')
+    .then((response) => response.json())
+    .then((json) => {
+      setData(json);
+    });
+}, []);
+
+
+
+
+
+
+
+
+
 const dd:any={user: {name: 'gowrisankar', age:28}}
-  const [count, setCount] = useState(0)
+  
 const items= ['New york','Brazil','Isral', ' America', ' Australia', ' Scotland']
  
 const onSelectItem = (item: string) => {
@@ -26,9 +43,37 @@ const onSelectItem = (item: string) => {
 return (
  <>
 
- <TodoApp />
- <Demo></Demo>
-<Useref></Useref>
+<Routes>
+  <Route path='/about/:id' element={<About></About>} >
+ 
+</Route>
+</Routes>
+
+
+
+
+
+
+{/* 
+ <Parentcomp></Parentcomp>
+<Nav></Nav> */}
+<input type="text" ref={inputref} />
+
+<button onClick={()=> inputref.current?.focus()}>click me</button>
+
+<p>
+  {data && data.slice(0, 10).map((todo) => (
+        <li  key={todo.id} style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
+          {todo.title}
+        </li>
+      ))}
+</p>
+
+
+
+{/* <UserForm></UserForm> */}
+ {/* <Demo></Demo> */}
+{/* <Useref></Useref> */}
  <DashboardContext.Provider value={dd} >
 <Dashboard></Dashboard>
 </DashboardContext.Provider>
